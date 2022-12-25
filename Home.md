@@ -34,7 +34,7 @@ $ edje_cc -sd $SOUNDS_DIR -fd $FONTS_DIR -id $IMAGES_DIR
 
 `SOUNDS_DIR`, `FONTS_DIR`, and `IMAGES_DIR` are the paths for sounds, fonts, and images resources respectively.
 
-# Writing Simple EDC File#
+# Writing Simple EDC File
 
 The code example below shows you the structure of an EDC file. It is a
 collection of groups that contain parts and programs.
