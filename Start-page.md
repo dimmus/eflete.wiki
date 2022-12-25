@@ -1,1 +1,0 @@
-[First link](https://github.com/dimmus/eflete/wiki/index)
