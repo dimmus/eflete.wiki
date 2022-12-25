@@ -10,37 +10,36 @@ The syntax for the Edje data collection files follows a simple structure of
 
 An EDC file has the `.edc` extension.
 
-## Compiling EDC File
+# Compiling EDC File
 
 EDC file needs to be compiled into a `.edj` file using Edje library tools.
-After compiling the ".edj" file can be used by a EFL/elmentary application.
+After compiling the `.edj` file can be used by a EFL/elmentary application.
 
-Here is an example about compiling ''helloworld.edc'' to ".edj" file using
-''edje_cc tool'':
+Here is an example about compiling `helloworld.edc` to `.edj` file using
+`edje_cc tool`:
 
 ```
 $ edje_cc helloworld.edc
 ```
 
-This command creates a ''helloworld.edj'' file.
+This command creates a `helloworld.edj` file.
 
 An EDC file can use external files such as sounds, images, or fonts. The path
-to these resources are passed to the ''edje_cc'' tool so that they are
-included in the final ".edj" file.
+to these resources are passed to the `edje_cc` tool so that they are
+included in the final `.edj` file.
 
-<code c>
+```
 $ edje_cc -sd $SOUNDS_DIR -fd $FONTS_DIR -id $IMAGES_DIR
-</code>
+```
 
-''SOUNDS_DIR'', ''FONTS_DIR'', and ''IMAGES_DIR'' are the paths for sounds, fonts, and images resources respectively.
+`SOUNDS_DIR`, `FONTS_DIR`, and `IMAGES_DIR` are the paths for sounds, fonts, and images resources respectively.
 
-==== Writing Simple EDC File  ====
+# Writing Simple EDC File#
 
 The code example below shows you the structure of an EDC file. It is a
 collection of groups that contain parts and programs.
 
-<code c>
-
+```
 collections
 {
    group
@@ -50,7 +49,7 @@ collections
       programs {}
    }
 }
-</code>
+```
 
 Groups are identified with a name, parts correspond to the graphical elements.
 Each one of them can have several states that describe a specific position,
@@ -60,7 +59,7 @@ defined here (changing a part state using an animated transition).
 
 The description field is where the state of a part is written.
 
-<code c>
+```
 part
 {
    description
@@ -76,13 +75,13 @@ part
       state: "state2" 0.0;
    }
 }
-</code>
+```
 
 As an example, here is a simple EDC file that contains only one part and one
 program. The part is a rectangle with blue state and red state, the program
 changes the state from blue to red when user clicks on the rectangle.
 
-<code c>
+```
 collections
 {
    group
@@ -130,13 +129,13 @@ collections
       }
    }
 }
-</code>
+```
 
 A program is triggered when receiving a signal from a specific source (here
 all the sources are taken into account). When launched, it does the action
 (changing the state of a part) on the target (the rectangle).
 
-==== Animating Theme Using Programs ====
+# Animating Theme Using Programs
 
 The previous example showed how to change the state of a part. It is also
 possible to use the transition parameter to create an animation between the 2
@@ -146,7 +145,7 @@ LINEAR, ...) and length (in seconds) of the transition.
 The following code example animates the previous state change using a linear
 transition of 2 seconds.
 
-<code c>
+```
 programs
 {
    program
@@ -159,18 +158,18 @@ programs
       transition: LINEAR 2.0;
    }
 }
-</code>
+```
 
 Edje calculates all frames needed for the animation. The result is a smooth
 animation between the two states and it takes 2 seconds.
 
-==== Positioning Basic Parts ====
+# Positioning Basic Parts
 
 Size of a part (in pixels) is set using the min and max parameters. The
 following code example sets the minimum and maximum size of the rectangle part
 to 200x200 px.
 
-<code c>
+```
 part
 {
    name: "rectangle";
@@ -186,13 +185,13 @@ part
       color: 0 0 255 255;
    }
 }
-</code>
+```
 
-Position of the parts is defined in the ''rel1'' and ''rel2'' blocks. ''rel1''
-and ''rel2'' blocks are used to define respectively the upper-left corner and
+Position of the parts is defined in the `rel1` and `rel2` blocks. `rel1`
+and `rel2` blocks are used to define respectively the upper-left corner and
 the lower-right corner of the part. Position can be defined relatively to
 other parts (with the relative parameter) as an offset (offset parameter).
-When using relative positioning, the ''to'', ''to_x'' and ''to_y'' parameters
+When using relative positioning, the `to`, `to_x` and `to_y` parameters
 are used to define to which part the relative positioning is done. If nothing
 else is specified, the positioning is relative to the parent's part.
 
@@ -200,7 +199,7 @@ To demonstrate the relative positioning, here is a code example that creates
 another part and positions it under the first part (the upper-left corner of
 the new part will start at the lower-left corner of the previous one).
 
-<code c>
+```
 part
 {
    name: "rectangle2";
@@ -228,17 +227,15 @@ part
       }
    }
 }
-</code>
+```
 
-<note>
-The ''align'' parameter defines how the parts align themselves in the main
+__Note:__ The `align` parameter defines how the parts align themselves in the main
 window if their size is smaller than the main window. If nothing is specified,
 the parts are aligned in the center of the window.
-</note>
 
-==== Adding Offset to Relative Positioning ====
+# Adding Offset to Relative Positioning
 
-The ''rel1'' and ''rel2'' structures also support offset which is a complement
+The `rel1` and `rel2` structures also support offset which is a complement
 to the relative positioning: the corners are first placed according to their
 relative parameters and then adjusted using the offsets.
 
@@ -260,7 +257,7 @@ Edje needs the following things defined:
 
 The following code example defines these things:
 
-<code c>
+```
 name: "blue rectangle";
 
 rel1.to: "green rectangle";
@@ -270,7 +267,7 @@ rel1.offset: 1 1;
 rel2.to: "green rectangle";
 rel2.relative: 0 0;
 rel2.offset: 2 2;
-</code>
+```
 
 For most tasks, relative positioning is simpler than using offsets. Offsets
 are usually left for fine-tuning and creating borders.
@@ -285,111 +282,109 @@ horizontally) and ends at 75% of it (again, both vertically and horizontally).
 Just like in the previous example, the blue rectangle is named and Edje is
 told what the object of reference is:
 
-<code c>
+```
 name: "blue rectangle";
 rel1.to: "green rectangle";
 rel2.to: "green rectangle";
-</code>
+```
 
 The image below shows how to refer pixels using relative positioning when the
 offsets are (0, 0).
 
 {{ :edje_rel1_rel2_offsets_and_relative.png }}
 
-Note the addressing of pixels: (0, 0) is addressed through ''relative: 0 0;
-offset 0 0;'' and each additional 0.25 in the relative field gives a 1-pixel
-move. With this, the pixel addressed through ''relative: 0.75 0.75; offset: 0
-0;'' is at (3, 3) and not (2, 2)!.
+Note the addressing of pixels: (0, 0) is addressed through `relative: 0 0;
+offset 0 0;` and each additional 0.25 in the relative field gives a 1-pixel
+move. With this, the pixel addressed through `relative: 0.75 0.75; offset: 0
+0;` is at (3, 3) and not (2, 2)!.
 
 This comes from a design choice in Evas and Edje which favor simplicity. In
 the examples shown in this guide, there are 4 pixels and therefore when the
-''[0; 1)'' range is divided in 4, the result is ''[0; 0.25), [0.25; 0.50),
-[0.50; 0.75), [0.75; 1.00)''. With Edje, the value used to refer to each
-segment is the left bound and therefore, 0.75 refers to ''[0.75; 1.00)'',
+`[0; 1)` range is divided in 4, the result is `[0; 0.25), [0.25; 0.50),
+[0.50; 0.75), [0.75; 1.00)`. With Edje, the value used to refer to each
+segment is the left bound and therefore, 0.75 refers to `[0.75; 1.00)`,
 i.e. the bottom-right pixel of the green rectangle and not the 3/4th one.
 
-The way to refer to the pixel right before is to set the ''rel2'' bound to
-''relative: 0.75 0.75;'', as would be expressed naturally, and ''offset: -1
--1;''. This can also be understood as extending the rectangle up to 75% of its
-parent with the upper bound excluded (as shown in the ''[0.50; 0.75)'').
+The way to refer to the pixel right before is to set the `rel2` bound to
+`relative: 0.75 0.75;`, as would be expressed naturally, and `offset: -1
+-1;`. This can also be understood as extending the rectangle up to 75% of its
+parent with the upper bound excluded (as shown in the `[0.50; 0.75)`).
 
-Since ''-1 -1'' is the most common offset wanted for ''rel2'', it is the
+Since `-1 -1` is the most common offset wanted for `rel2`, it is the
 default value; i.e. the default behavior is practical.
 
-==== Calculating Edje Object Total Size ====
+# Calculating Edje Object Total Size
 
 When the EDC file is composed of a lot of parts, Edje calculates the size of
 the global Edje object, by taking all the parts and their parameters into
 account. Some parameters have an role in this calculation and affect the
 global size:
 
-   * ''min'' and ''max'': these define the minimum and the maximum size of a part.
-   * ''rel1'' and ''rel2'': these specify the relative position of a part.
-   * ''align'': this relates to the alignment of the part in the parent's object.
-   * ''fixed'': this defines if the part has a fixed size.
+   * `min` and `max`: these define the minimum and the maximum size of a part.
+   * `rel1` and `rel2`: these specify the relative position of a part.
+   * `align`: this relates to the alignment of the part in the parent's object.
+   * `fixed`: this defines if the part has a fixed size.
 
-<note>
-''fixed'' parameter can only be used on ''TEXTBLOCK'' type parts. Setting this
-parameter to ''fixed: 1 1'' will not take into account the part for the
+__Note:__ `fixed` parameter can only be used on `TEXTBLOCK` type parts. Setting this
+parameter to `fixed: 1 1` will not take into account the part for the
 calculation of the global size.
-</note>
 
-==== Using Edje Size Hints ====
+# Using Edje Size Hints
 
-Any ''Evas_Object'' can have hints, so that the object knows how to properly
-position and resize. Edje uses these hints when swallowing an ''Evas_Object''
-to position and resize it in the ''SWALLOW'' part of the EDC file.
+Any `Evas_Object` can have hints, so that the object knows how to properly
+position and resize. Edje uses these hints when swallowing an `Evas_Object`
+to position and resize it in the `SWALLOW` part of the EDC file.
 
 Size hints are not a size enforcement, they just tell the parent object the
 desired size for this object. Then, the parent tries to get as close as
 possible to the hint.
 
-Hints are set in an ''Evas_Object'' using the ''evas_object_size_hint_*()''
+Hints are set in an `Evas_Object` using the `evas_object_size_hint_*()`
 functions.
 
-=== Min Size Hint ===
+## Min Size Hint
 
 This sets the hints for the object's minimum size, given in pixels.
 
-Here the horizontal and vertical min size hints of an ''Evas_Object'' are set
+Here the horizontal and vertical min size hints of an `Evas_Object` are set
 to 0 pixels.
 
-<code c>
+```
 Evas_Object *object;
 evas_object_size_hint_min_set(object, 0, 0);
-</code>
+```
 
-=== Max Size Hint ===
+## Max Size Hint
 
 This sets the hints for the object's maximum size, given in pixels.
 
-Here the horizontal and vertical max size hints of an ''Evas_Object'' are set
+Here the horizontal and vertical max size hints of an `Evas_Object` are set
 to 200 pixels.
 
-<code c>
+```
 evas_object_size_hint_max_set(object, 200, 200);
-</code>
+```
 
-=== Request Size Hint ===
+## Request Size Hint
 
 This sets the hints for the object's optimum size.
 
 The following code example defines that the optimum size of a part is 200x200
 pixels.
 
-<code c>
+```
 evas_object_size_hint_request_set(object, 200, 200);
-</code>
+```
 
-=== Aspect Size Hint ===
+## Aspect Size Hint
 
 This sets the hints for the object's aspect ratio. Available aspect size hints
 are:
 
-   * ''EVAS_ASPECT_CONTROL_NONE''
-   * ''EVAS_ASPECT_CONTROL_HORIZONTAL''
-   * ''EVAS_ASPECT_CONTROL_VERTICAL''
-   * ''EVAS_ASPECT_CONTROL_BOTH''
+   * `EVAS_ASPECT_CONTROL_NONE`
+   * `EVAS_ASPECT_CONTROL_HORIZONTAL`
+   * `EVAS_ASPECT_CONTROL_VERTICAL`
+   * `EVAS_ASPECT_CONTROL_BOTH`
 
 
 The other parameters are aspect width and height ratio. These integers are
@@ -402,33 +397,33 @@ occupies the whole available area.
 {{ :edje_aspect-control-both.png }}
 
 The following code example sets the aspect size hint to
-''EVAS_ASPECT_CONTROL_BOTH'' with a width of 100 and a height of 200. So
+`EVAS_ASPECT_CONTROL_BOTH` with a width of 100 and a height of 200. So
 aspect ratio should be 1/2.
 
-<code c>
+```
 evas_object_size_hint_aspect_set(object, EVAS_ASPECT_CONTROL_BOTH, 100, 200);
-</code>
+```
 
-=== Align Size Hint ===
+## Align Size Hint
 
 This sets the hints for the object's alignment. This hint is used when the
-object size is smaller than its parent's. The special ''EVAS_HINT_FILL''
+object size is smaller than its parent's. The special `EVAS_HINT_FILL`
 parameter uses maximum size hints with higher priority, if they are set. Also,
 any padding hints set on objects are added up to the alignment space on the
 final scene composition.
 
 {{ :edje_align_hints.png }}
 
-In the code below, the special ''EVAS_HINT_FILL'' parameter is used.
+In the code below, the special `EVAS_HINT_FILL` parameter is used.
 
-<code c>
+```
 evas_object_size_hint_align_set(object, EVAS_HINT_FILL, EVAS_HINT_FILL);
-</code>
+```
 
-=== Weight Size Hint ===
+## Weight Size Hint
 
 This sets the hints for the object's weight. The weight tells to a container
-object how the given child is resized. Using ''EVAS_HINT_EXPAND'' parameter
+object how the given child is resized. Using `EVAS_HINT_EXPAND` parameter
 asks to expand the child object's dimensions to fit the container's own.
 
 When several child objects have different weights in a container object, the
@@ -437,11 +432,11 @@ weighted children get larger in this process than the least ones.
 
 Here the container is asked to expand the object in both directions.
 
-<code c>
+```
 evas_object_size_hint_weight_set(object, EVAS_HINT_EXPAND, EVAS_HINT_EXPAND);
-</code>
+```
 
-=== Padding Size Hint ===
+## Padding Size Hint
 
 This sets the hints for the object's padding space. Padding is extra space an
 object takes on each of its delimiting rectangle sides. The padding space is
@@ -452,6 +447,6 @@ bottom padding.
 
 Here the padding hints are set to 5 pixels on each side of the object.
 
-<code c>
+```
 evas_object_size_hint_padding_set(object, 5, 5, 5, 5);
-</code>
+```
