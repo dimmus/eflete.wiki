@@ -114,11 +114,3 @@ This addressing method comes from a design choice in Evas and Edje, favoring sim
 To refer to the previous pixel (the bottom-right pixel of the blue rectangle), set the `rel2` block bound to `relative: 0.75 0.75;`, as expressed naturally, and define the offset as `-1 -1`. This definition can also be understood as extending the rectangle up to 75% of its parent with the upper bound excluded (the resulting range being `[0.50; 0.75]`).
 
 Since `-1 -1` is the most common offset wanted for the `rel2` block, it is set as the default value.
-
-> **Note**  
-> Except as noted, this content is licensed under [LGPLv2.1+](http://opensource.org/licenses/LGPL-2.1).
-
-## Related Information
-- Dependencies
-  - Tizen 2.4 and Higher for Mobile
-  - Tizen 2.3.1 and Higher for Wearable

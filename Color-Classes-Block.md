@@ -33,10 +33,3 @@ color_classes {
 
   Used as a shadow in text and textblock parts.
 
-> **Note**  
-> Except as noted, this content is licensed under [LGPLv2.1+](http://opensource.org/licenses/LGPL-2.1).
-
-## Related Information
-- Dependencies
-  - Tizen 2.4 and Higher for Mobile
-  - Tizen 2.3.1 and Higher for Wearable

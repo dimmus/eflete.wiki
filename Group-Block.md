@@ -162,11 +162,3 @@ group {
 
   The `programs` group contains 1 or more [program](./learn-edc-program.md) blocks. Each program contains code related to the interaction and animation of the visual elements.
 
-> **Note**
->
-> Except as noted, this content is licensed under [LGPLv2.1+](http://opensource.org/licenses/LGPL-2.1).
-
-## Related Information
-- Dependencies
-  - Tizen 2.4 and Higher for Mobile
-  - Tizen 2.3.1 and Higher for Wearable
