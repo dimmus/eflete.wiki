@@ -2,7 +2,7 @@
 
 The `program` block defines how your interface reacts to events. Programs can change the part state or trigger other events.
 
-The events are handled as signals, which can be emitted between the application logic (code) and UI (theme). For more information, see [Signal Handling](./learn-edc-signal-handling.md).
+The events are handled as signals, which can be emitted between the application logic (code) and UI (theme). For more information, see [Signal Handling](https://github.com/dimmus/eflete/wiki/Signal-Handling).
 
 **Figure: Program block**
 
