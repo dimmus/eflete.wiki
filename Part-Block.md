@@ -2,7 +2,7 @@
 
 The `part` block is used to represent the most basic design elements of the theme, for example, a part can represent a line in a border or a label on a button.
 
-You can also position parts on the screen. You can define a size and relative position for each part, and add offsets for the relative positioning. For more information, see [Positioning Parts](./learn-edc-positioning-parts.md).
+You can also position parts on the screen. You can define a size and relative position for each part, and add offsets for the relative positioning. For more information, see [Positioning Parts](https://github.com/dimmus/eflete/wiki/Positioning-Parts).
 
 **Figure: Part block**
 
